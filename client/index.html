@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poll Rooms — Create a Poll</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <h1>🗳️ Poll Rooms</h1>
+    <a href="/">Create New Poll</a>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <div class="card">
+
+      <h2>Create a Poll</h2>
+      <p class="subtitle">Ask a question and share it with anyone — results update live!</p>
+
+      <!-- Error/Success messages -->
+      <div id="message" class="message"></div>
+
+      <!-- ---- Poll Creation Form ---- -->
+      <div id="form-section">
+
+        <!-- Question Input -->
+        <div class="form-group">
+          <label for="question">Your Question</label>
+          <input
+            type="text"
+            id="question"
+            placeholder="e.g. What is your favorite programming language?"
+            maxlength="200"
+          />
+        </div>
+
+        <!-- Options -->
+        <div class="form-group">
+          <label>Answer Options <small style="color:#999; font-weight:400">(minimum 2)</small></label>
+
+          <!-- Options will be added here by JavaScript -->
+          <div id="options-container"></div>
+
+          <!-- Add Option Button -->
+          <button class="btn btn-secondary" id="add-option-btn" type="button">
+            + Add Option
+          </button>
+        </div>
+
+        <!-- Create Poll Button -->
+        <button class="btn btn-primary" id="create-btn" type="button">
+          🚀 Create Poll
+        </button>
+
+      </div>
+
+      <!-- ---- Share Box (hidden until poll is created) ---- -->
+      <div class="share-box" id="share-box">
+        <p>🎉 Your poll is ready! Share this link:</p>
+
+        <div class="share-link-row">
+          <input type="text" id="share-link" readonly />
+          <button class="btn btn-secondary" id="copy-btn" type="button">Copy</button>
+        </div>
+
+        <div class="copy-feedback" id="copy-feedback"></div>
+
+        <br />
+        <a id="go-to-poll-btn" class="btn btn-primary" href="#">
+          Go to Poll →
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>Poll Rooms — Real-time voting for everyone</p>
+  </footer>
+
+  <!-- Link to our JavaScript file -->
+  <script src="/js/main.js"></script>
+
+</body>
+</html>

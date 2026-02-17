@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poll Rooms — Vote</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <h1>🗳️ Poll Rooms</h1>
+    <a href="/">Create New Poll</a>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <div class="card">
+
+      <!-- Loading State (shown while fetching poll) -->
+      <div id="loading-state" class="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading poll...</p>
+      </div>
+
+      <!-- Not Found State (shown if poll ID is invalid) -->
+      <div id="not-found-state" class="not-found" style="display:none">
+        <div class="emoji">🤔</div>
+        <h2>Poll Not Found</h2>
+        <p style="color:#888; margin: 12px 0 24px">
+          This poll doesn't exist or may have been removed.
+        </p>
+        <a href="/" class="btn btn-primary">Create a New Poll</a>
+      </div>
+
+      <!-- Poll Content (shown when poll loads successfully) -->
+      <div id="poll-content" style="display:none">
+
+        <!-- Poll Header Row -->
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:12px;">
+          <h2 class="poll-question" id="poll-question">Loading...</h2>
+          <div class="live-badge">
+            <div class="live-dot"></div>
+            LIVE
+          </div>
+        </div>
+
+        <p class="poll-meta" id="poll-meta">Loading...</p>
+
+        <!-- Error message area -->
+        <div id="vote-message" class="message"></div>
+
+        <!-- Voting Options List -->
+        <div class="options-list" id="options-list">
+          <!-- Options injected by JavaScript -->
+        </div>
+
+        <!-- Vote Button (hidden after voting) -->
+        <button class="btn btn-primary" id="vote-btn" type="button" disabled>
+          Cast Your Vote
+        </button>
+
+        <!-- Already Voted Banner (hidden until voted) -->
+        <div class="voted-banner" id="voted-banner">
+          ✅ You've already voted on this poll!
+        </div>
+
+        <!-- Total Votes -->
+        <div class="total-votes">
+          Total votes: <span id="total-votes-count">0</span>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>Poll Rooms — Real-time voting for everyone</p>
+  </footer>
+
+  <!-- Socket.IO client library (served by our server automatically) -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Our poll page JavaScript -->
+  <script src="/js/poll.js"></script>
+
+</body>
+</html>
